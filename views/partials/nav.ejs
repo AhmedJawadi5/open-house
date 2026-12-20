@@ -1,0 +1,16 @@
+<nav>
+    <a class="brand" href="/">Open House</a>
+
+    <div class="nav-links">
+        <% if (user) { %>
+            <a href="/dashboard">Dashboard</a>
+
+            <form action="/auth/signout?_method=DELETE" method="POST">
+                <button type="submit">Sign Out</button>
+            </form>
+        <% } else { %>
+            <a href="/auth/signup">Sign Up</a>
+            <a href="/auth/signin">Sign In</a>
+        <% } %>
+    </div>
+</nav>

@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Manrope:wght@700&display=swap');
+
+/* Color palette */
+
+html {
+    --primary: #9b2226;
+    --secondary: #542521;
+    --accent: #e9d8a6;
+    --background: 	#faf4ed;
+    --surface: #ffffff;
+    --text: #001219;
+    --border: #d4ded9;
+    --danger: #9b2226;
+}
+
+/* General styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 2rem auto;
+}
+
+h1, h2, h3 {
+    font-family: "Manrope", sans-serif;
+}
+
+a {
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Navbar */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--primary);
+}
+
+nav a {
+    color: var(--surface);
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Forms */
+
+main form {
+    max-width: 450px;
+}
+
+main form br {
+    display: none;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font: inherit;
+}
+
+/* Buttons */
+
+button, .button {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: var(--surface);
+    border: none;
+    border-radius: 0.5rem;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .button:hover {
+    background: var(--secondary);
+    color: var(--surface);
+}
+
+nav button {
+    background: var(--surface);
+    color: var(--primary);
+}
