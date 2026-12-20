@@ -11,6 +11,7 @@ const session = require("express-session");
 const { mongoStore, default: MongoStore } = require("connect-mongo");
 
 const authCtrl = require("./controllers/auth");
+const listingCtrl = require("./controllers/listings");
 
 const { isSignedIn } = require("./middleware/is-signed-in")
 
@@ -67,6 +68,9 @@ app.post("/auth/signin", authCtrl.signIn);
 app.delete("/auth/signout", authCtrl.signOut);
 
 app.get("/dashboard", isSignedIn, authCtrl.showDashboard);
+
+//The splat or the error route must be at the end
+app.get("/*splat", authCtrl.notFoundPage);
 
 
 
