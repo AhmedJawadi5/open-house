@@ -1,0 +1,24 @@
+
+
+    <%- include("../partials/head"); %>
+
+    <body>
+        <%- include("../partials/nav"); %>
+        <main>
+            <h1> <%= listing.streetAddress %>> </h1>
+            <img src=" <%= listing.image %> " alt="The image" class="property-image">
+            <p> <%= listing.city %> . <%= listing.size %></p>
+            <p class="price"> BHD <%= listing.price %> </p>
+
+            <div class="actions">
+                <a href="/listings/<%= listing._id %>/edit" class="button"> Edit Listing </a>
+
+                <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
+                    <button class="delete-button"> Delete Listing </button>
+                </form>
+            </div>
+
+        </main>
+    </body>
+
+</html>

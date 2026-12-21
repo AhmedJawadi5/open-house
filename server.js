@@ -10,12 +10,13 @@ const morgan = require("morgan")
 const session = require("express-session");
 const { mongoStore, default: MongoStore } = require("connect-mongo");
 
-const authCtrl = require("./controllers/auth");
-const listingCtrl = require("./controllers/listings");
-
 const { isSignedIn } = require("./middleware/is-signed-in")
 
 const { passUserToView } = require("./middleware/pass-user-to-view");
+
+const authCtrl = require("./controllers/auth");
+const listingCtrl = require("./controllers/listings");
+
 
 
 
@@ -68,6 +69,27 @@ app.post("/auth/signin", authCtrl.signIn);
 app.delete("/auth/signout", authCtrl.signOut);
 
 app.get("/dashboard", isSignedIn, authCtrl.showDashboard);
+
+
+
+
+
+
+app.get("/listings", listingCtrl.index);
+
+app.get("/listings/new", listingCtrl.showNewForm);
+app.post("/listings", listingCtrl.create);
+
+app.get("/listings/:listingId", listingCtrl.show);
+
+app.get("/listings/:listingId/edit", listingCtrl.edit);
+
+app.put("/listings/:listingId", listingCtrl.update);
+
+app.delete("/listings/:listingId", listingCtrl.deleteListing);
+
+
+
 
 //The splat or the error route must be at the end
 app.get("/*splat", authCtrl.notFoundPage);

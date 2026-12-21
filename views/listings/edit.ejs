@@ -1,0 +1,36 @@
+
+
+    <%- include("../partials/head"); %>
+
+    <body>
+        <%- include("../partials/nav"); %>
+
+        <main>
+            <h1> Edit Listing </h1>
+            <p> Listings will go here. </p>
+
+            <form action="/listings/<%= listing._id %>?_method=PUT" method="post">
+
+                <label for="streetAddress"> Street Address </label>
+                <input type="text" name="streetAddress" id="streetAddress" value="<%= listing.streetAddress %>" required>
+
+                <label for=""> City / Area </label>
+                <input type="text" name="city" id="city" value="<%= listing.city %>" required>
+
+                <label for="price"> Price (BHD) </label>
+                <input type="number" name="price" id="price" min="0" step="0.001" value="<%= listing.price %>" required>
+
+                <label for="size"> Size (m^2) </label>
+                <input type="number" name="size" id="size" min="1" step="1" value="<%= listing.size %>" required>
+
+                <label for=""> Image URL (optional) </label>
+                <input type="text" name="image" id="image" value="<%= listing.image %>" placeholder="https://images.pexels.com/...">
+
+                <button type="submit"> Save Changes </button>
+
+            </form>
+        </main>
+
+    </body>
+
+</html>

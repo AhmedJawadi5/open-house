@@ -1,0 +1,30 @@
+
+
+    <%- include("../partials/head"); %>
+
+    <body>
+        <%- include("../partials/nav"); %>
+
+        <main>
+            <h1> Property Listings </h1>
+            <p> Listings will go here. </p>
+
+            <% if (listings.length === 0) { %>
+                <p> No listings yet!! </p>
+            <% } %>
+                <div class="listings">
+                    <% listings.forEach( (listing) => { %>
+                        <article class="listing-card">
+                            <img src="<%= listing.image %>" alt="Listing Image">
+                            <h2> <%= listing.streetAddress %> </h2>
+                            <p> <%= listing.city %> . <%= listing.size %> m^2 </p>
+                            <p class="price"> BHD <%= listing.price %> </p>
+                            <a href="/listings/<%= listing._id %>" class="button"> View Listing</a>
+                        </article>
+                    <% } ); %>
+                </div>
+        </main>
+
+    </body>
+
+</html>

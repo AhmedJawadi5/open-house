@@ -1,12 +1,14 @@
-<%- include('./partials/head') %>
-
+<%- include('../partials/head') %>
 <body>
-    <%- include('./partials/nav') %>
-
+    <%- include('../partials/nav') %>
     <main>
-        <h1><%= user.username %>'s Dashboard</h1>
-        <p>Only signed-in users can see this page.</p>
-        <p><a href="/">Return home</a></p>
+        <h1>Sign In</h1>
+        <form action="/auth/signin" method="POST">
+            Username: <input type="text" name="username">
+            <br>
+            Password: <input type="password" name="password">
+            <button type="submit">Sign In</button>
+        </form>
     </main>
 </body>
 </html>
