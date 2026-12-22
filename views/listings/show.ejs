@@ -10,13 +10,14 @@
             <p> <%= listing.city %> . <%= listing.size %></p>
             <p class="price"> BHD <%= listing.price %> </p>
 
-            <div class="actions">
-                <a href="/listings/<%= listing._id %>/edit" class="button"> Edit Listing </a>
-
-                <form action="/listings/<%= listing._id %>?_method=DELETE" method="post">
-                    <button class="delete-button"> Delete Listing </button>
-                </form>
-            </div>
+            <% if (user) { %>
+                <div class="actions">
+                    <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
+                    <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                        <button class="delete-button" type="submit">Delete Listing</button>
+                    </form>
+                </div>
+            <% } %>
 
         </main>
     </body>
