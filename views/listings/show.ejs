@@ -9,8 +9,9 @@
             <img src=" <%= listing.image %> " alt="The image" class="property-image">
             <p> <%= listing.city %> . <%= listing.size %></p>
             <p class="price"> BHD <%= listing.price %> </p>
+            <p> Listed By: <%= listing.owner.username %> </p>
 
-            <% if (user) { %>
+            <% if (user && listing.owner._id.equals(user._id)) { %>
                 <div class="actions">
                     <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
                     <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">

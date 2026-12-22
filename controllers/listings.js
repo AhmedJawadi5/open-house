@@ -19,6 +19,7 @@ const showNewForm = (req,res) => {
 const create = async (req,res) => {
     if (req.body.image === "")
         delete req.body.image;
+    req.body.owner = req.session.user._id;
     const createdListing = await Listing.create(req.body);
     console.log(createdListing);
     res.redirect("/listings");
@@ -27,7 +28,7 @@ const create = async (req,res) => {
 
 const show = async (req,res) => {
     console.log(req.params.listingId);
-    const foundListing = await Listing.findById(req.params.listingId);
+    const foundListing = await Listing.findById(req.params.listingId).populate("owner", "username");
     if (foundListing === "")
         return res.render("error.ejs", {
             message: "Listing not found" , 
@@ -41,10 +42,17 @@ const show = async (req,res) => {
 const edit = async (req,res) => {
     const foundListing = await Listing.findById(req.params.listingId);
     console.log(foundListing);
+
     if (foundListing === "")
         return res.render("error.ejs", {
             message: "Listing not found" , 
         });
+
+    if (foundListing.owner.equals(req.session._id) === false)
+        return res.render('error.ejs', {
+            message: 'Only the owner can do this.' , 
+        });
+
     res.render("listings/edit.ejs", {
         listing: foundListing , 
     });
@@ -54,9 +62,14 @@ const edit = async (req,res) => {
 const update = async (req,res) => {
     const foundListing = await Listing.findById(req.params.listingId);
     console.log(foundListing);
+
     if (foundListing === "")
         return res.render("error.ejs", {
             message: "Listing not found" , 
+        });
+    if (foundListing.owner.equals(req.session._id) === false)
+        return res.render('error.ejs', {
+            message: 'Only the owner can do this.' , 
         });
 
     const updatedListing = await Listing.findByIdAndUpdate(req.params.listingId, req.body);
@@ -67,6 +80,7 @@ const update = async (req,res) => {
 const deleteListing = async (req,res) => {
      const foundListing = await Listing.findById(req.params.listingId);
     console.log(foundListing);
+    
     if (foundListing === "")
         return res.render("error.ejs", {
             message: "Listing not found" , 

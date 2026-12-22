@@ -23,6 +23,11 @@ const listingSchema = new mongoose.Schema( {
         type: String , 
         default: "/images/property-placeholder.svg" , 
     },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId , 
+        ref: "User" , 
+        required: true , 
+    } , 
 }, {timestamps:true} );
 
 const Listing = mongoose.model("Listing", listingSchema);
