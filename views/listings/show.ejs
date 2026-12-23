@@ -1,26 +1,89 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    <main>
+        <h1>Show Page</h1>
+            <!-- <article class="listing-card"> -->
+                    <img src="<%= listing.image %>" alt="" class="property-image">
+                    <h2><%= listing.streetAddress %></h2>
+                    <p><%= listing.city %></p>
+                    <p><%= listing.size %></p>
+                    <p class="price"><%= listing.price %> BHD</p>
+                    <p>Listed by: <%= listing.owner.username %></p>
+
+                    <% if (user && listing.owner._id.equals(user._id)) { %>
+                    <div class="actions">
+                        <a href="/listings/<%= listing._id %>/edit" class="button">Edit</a>
+
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </div>
+                    <% } %>
 
 
-    <%- include("../partials/head"); %>
 
-    <body>
-        <%- include("../partials/nav"); %>
-        <main>
-            <h1> <%= listing.streetAddress %>> </h1>
-            <img src=" <%= listing.image %> " alt="The image" class="property-image">
-            <p> <%= listing.city %> . <%= listing.size %></p>
-            <p class="price"> BHD <%= listing.price %> </p>
-            <p> Listed By: <%= listing.owner.username %> </p>
 
-            <% if (user && listing.owner._id.equals(user._id)) { %>
-                <div class="actions">
-                    <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-                    <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
-                        <button class="delete-button" type="submit">Delete Listing</button>
-                    </form>
-                </div>
-            <% } %>
 
-        </main>
-    </body>
+                    <p><%= listing.favoritedByUsers.length %> favorites</p>
 
+                    <div class="actions">
+                    <% if (user) { %>
+                        <% if (userHasFavorited) { %>
+                            <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+                                <button type="submit">Remove from Favorites</button>
+                            </form>
+                        <% } else {    %>
+                            <form action="/listings/<%= listing._id %>/favorites" method="POST">
+                                <button type="submit">Add to Favorites</button>
+                            </form>
+                        <% } %>
+                    <% } else { %>
+                        <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
+                    <% } %>
+                    </div>
+                <!-- </article> -->
+
+
+
+
+
+                <section class="questions">
+                    <h2>Questions</h2>
+
+
+                    <% if (listing.questions.length === 0) { %>
+                        <p>No questions yet...</p>
+                    <% } else { %>
+                        <% listing.questions.forEach((question) => { %>
+                            <article class="question">
+                                <p><%= question.text %></p>
+                                <% if (question.author) { %>
+                                    <p>Asked by <%= question.author.username %></p>
+                                <% } else { %>
+                                    <p>Asked by a former user</p>
+                                <% } %>
+                            </article>
+                        <% }) %>
+                    <% } %>
+
+
+
+                    <% if (user && listing.owner) { %>
+                        <form action="/listings/<%= listing._id %>/questions" method="POST">
+                            <label for="text">Ask a question</label>
+                            <textarea id="text" name="text" rows="3" required></textarea>
+                            <button type="submit">Post Question</button>
+                        </form>
+                    <% } else if (!listing.owner) { %>
+                        <p>This listing needs an owner before questions can be posted.</p>
+                    <% } else { %>
+                        <p><a href="/auth/signin">Sign in</a> to ask a question.</p>
+                    <% } %>
+                </section>
+
+
+
+    </main>
+</body>
 </html>

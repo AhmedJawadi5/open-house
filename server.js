@@ -16,6 +16,8 @@ const { passUserToView } = require("./middleware/pass-user-to-view");
 
 const authCtrl = require("./controllers/auth");
 const listingCtrl = require("./controllers/listings");
+const questionsCtrl = require('./controllers/questions');
+
 
 
 
@@ -87,6 +89,16 @@ app.get("/listings/:listingId/edit", isSignedIn, listingCtrl.edit);
 app.put("/listings/:listingId", isSignedIn, listingCtrl.update);
 
 app.delete("/listings/:listingId", isSignedIn, listingCtrl.deleteListing);
+
+
+app.post('/listings/:listingId/favorites', isSignedIn, listingCtrl.favorite)
+app.delete('/listings/:listingId/favorites', isSignedIn, listingCtrl.unfavorite)
+
+
+
+
+app.post("/listings/:listingId/questions", isSignedIn, questionsCtrl.create);
+
 
 
 

@@ -1,5 +1,7 @@
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
+const Listing = require('../models/listing')
+
 
 
 let home = (req,res) => {
@@ -88,8 +90,9 @@ const signOut = (req,res) => {
     res.redirect("/");
 };
 
-const showDashboard = (req,res) => {
-    res.render("dashboard.ejs");
+const showDashboard = async (req,res) => {
+    const favoriteListings = await Listing.find({ favoritedByUsers: req.session.user._id })
+    res.render('dashboard.ejs', { favoriteListings: favoriteListings })
 };
 
 const notFoundPage = (req,res) => {

@@ -177,3 +177,11 @@ nav button {
 .delete-button {
     background: var(--danger);
 }
+
+.question {
+    background: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
